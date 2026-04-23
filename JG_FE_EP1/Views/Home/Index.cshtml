@@ -1,0 +1,87 @@
+﻿@using JG_FE_EP1.Models
+
+@{
+    ViewBag.Title = "Inicio";
+
+    var digimones = ViewBag.Digimones as List<Digimon> ?? new List<Digimon>();
+    var ataques = ViewBag.Ataques as List<Ataque> ?? new List<Ataque>();
+}
+
+
+<h2 class="mb-3">Lista de Digimons</h2>
+
+<p>
+    @Html.ActionLink("Crear Nuevo Digimon", "Create", "Digimons", null, new { @class = "btn btn-primary" })
+</p>
+
+@if (digimones.Count == 0)
+{
+    <p class="text-danger">No hay Digimones registrados.</p>
+}
+else
+{
+    <table class="table table-striped table-bordered">
+        <tr>
+            <th>Nombre</th>
+            <th>Nivel</th>
+            <th>Tipo</th>
+            <th>Elemento</th>
+            <th>Acciones</th>
+        </tr>
+
+        @foreach (var d in digimones)
+        {
+            <tr>
+                <td>@d.Nombre</td>
+                <td>@d.Nivel</td>
+                <td>@d.Tipo</td>
+                <td>@d.Elemento</td>
+                <td>
+                    @Html.ActionLink("Detalles", "Details", "Digimons", new { id = d.Id }, null) |
+                    @Html.ActionLink("Editar", "Edit", "Digimons", new { id = d.Id }, null) |
+                    @Html.ActionLink("Eliminar", "Delete", "Digimons", new { id = d.Id }, null)
+                </td>
+            </tr>
+        }
+    </table>
+}
+
+<hr />
+
+<h2 class="mb-3">Lista de Ataques</h2>
+
+<p>
+    @Html.ActionLink("Crear Nuevo Ataque", "Create", "Ataques", null, new { @class = "btn btn-success" })
+</p>
+
+@if (ataques.Count == 0)
+{
+    <p class="text-danger">No hay Ataques registrados.</p>
+}
+else
+{
+    <table class="table table-striped table-bordered">
+        <tr>
+            <th>Nombre</th>
+            <th>Tipo</th>
+            <th>Poder Base</th>
+            <th>Digimon</th>
+            <th>Acciones</th>
+        </tr>
+
+        @foreach (var a in ataques)
+        {
+            <tr>
+                <td>@a.NombreAtaque</td>
+                <td>@a.TipoAtaque</td>
+                <td>@a.PoderBase</td>
+                <td>@(a.Digimon != null ? a.Digimon.Nombre : "Sin asignar")</td>
+                <td>
+                    @Html.ActionLink("Detalles", "Details", "Ataques", new { id = a.Id }, null) |
+                    @Html.ActionLink("Editar", "Edit", "Ataques", new { id = a.Id }, null) |
+                    @Html.ActionLink("Eliminar", "Delete", "Ataques", new { id = a.Id }, null)
+                </td>
+            </tr>
+        }
+    </table>
+}
